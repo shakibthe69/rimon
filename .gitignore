@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Duplicate / unused root media (the site uses public/assets/music.mpeg & public/assets/vedio.mp4)
+/music.mpeg
+/vedio.mp4
+/rimon.jpeg
+/sejuti.jpeg

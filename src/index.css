@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #090611;
+  --burgundy: #5b1025;
+  --gold: #d4af37;
+  --champagne: #f5e6c8;
+  --crimson: #8b0000;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--midnight);
+    color: var(--champagne);
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 20%, #1c0c1c 0%, #0d0714 48%, #090611 100%);
+    min-height: 100vh;
+  }
+}
+
+/* Shimmering royal gold typography */
+.text-gold-gradient {
+  background: linear-gradient(
+    115deg,
+    #b88e1d 0%,
+    #f6e297 28%,
+    #d4af37 52%,
+    #fff1be 74%,
+    #b3891a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+.royal-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(33, 14, 28, 0.72) 0%,
+    rgba(13, 8, 22, 0.84) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(245, 230, 200, 0.14);
+}
+
+.royal-button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6e142d 0%, #5b1025 45%, #8b0000 100%);
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  color: #f5e6c8;
+  box-shadow:
+    0 10px 30px rgba(139, 0, 0, 0.38),
+    0 0 24px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(255, 235, 175, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.royal-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 230, 200, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s ease;
+}
+
+.royal-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: #f3dc86;
+  box-shadow:
+    0 14px 36px rgba(139, 0, 0, 0.48),
+    0 0 36px rgba(212, 175, 55, 0.48),
+    inset 0 1px 0 rgba(255, 244, 200, 0.55);
+}
+
+.royal-button:hover::after {
+  transform: translateX(120%);
+}
+
+.royal-button-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #b88e1d 0%, #e6c65b 48%, #c99e28 100%);
+  border: 1px solid #fff2c2;
+  color: #160a10;
+  box-shadow:
+    0 12px 35px rgba(212, 175, 55, 0.42),
+    0 0 40px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.royal-button-gold:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow:
+    0 16px 42px rgba(212, 175, 55, 0.58),
+    0 0 55px rgba(243, 220, 134, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.royal-button-ghost {
+  background: rgba(18, 10, 26, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  color: #f5e6c8;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.royal-button-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(91, 16, 37, 0.45);
+  border-color: rgba(243, 220, 134, 0.82);
+}
+
+/* Ornamental gold divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  height: 1px;
+  width: min(120px, 24vw);
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* Ornate filigree corners */
+.corner-ornament {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(212, 175, 55, 0.72);
+  pointer-events: none;
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift, 45px), 108vh, 0) rotate(var(--spin, 340deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    transform: translate3d(0, 108vh, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift, -28px), -12vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  35% {
+    transform: scaleY(1.08) scaleX(0.95);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.93) scaleX(1.04);
+    opacity: 0.82;
+  }
+}
+
+.ambient-petal {
+  animation: petalFall var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-heart {
+  animation: heartRise var(--dur, 16s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-star {
+  animation: twinkle var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 2.2s ease-in-out infinite;
+}
+
+/* Custom royal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090611;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #5b1025, #d4af37, #5b1025);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-petal,
+  .ambient-heart,
+  .ambient-star,
+  .candle-flame,
+  .text-gold-gradient {
+    animation: none !important;
+  }
+}
